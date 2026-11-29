@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sungrow Modbus Connect",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "slave": "Unit ID",
+          "interval": "Polling interval (seconds)",
+          "groups": "Sensor groups"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Modbus device"
+    },
+    "abort": {
+      "already_configured": "Device already configured"
+    }
+  }
+}
