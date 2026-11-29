@@ -1,0 +1,12 @@
+{
+  "domain": "sungrow_modbus_connect",
+  "name": "Sungrow Modbus Connect",
+  "version": "0.1.0",
+  "config_flow": true,
+  "documentation": "https://github.com/Maverick3008/sungrow-modbus-connect",
+  "codeowners": [
+    "@Maverick3008"
+  ],
+  "iot_class": "local_polling",
+  "requirements": []
+}
