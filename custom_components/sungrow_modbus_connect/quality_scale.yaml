@@ -2,7 +2,7 @@
 rules:
   action-setup: {status: exempt, comment: No custom actions}
   appropriate-polling: done
-  brands: {status: todo, comment: No bundled brand asset}
+  brands: done
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done
