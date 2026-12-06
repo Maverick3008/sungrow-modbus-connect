@@ -13,7 +13,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Cannot connect to Modbus device"
+      "cannot_connect": "Cannot connect to Modbus device",
+      "missing_selection": "Enter a host and select at least one sensor group."
     },
     "abort": {
       "already_configured": "Device already configured"

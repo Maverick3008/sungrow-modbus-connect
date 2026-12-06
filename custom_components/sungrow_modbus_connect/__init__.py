@@ -15,11 +15,10 @@ async def async_setup_entry(hass,entry):
             raise UpdateFailed(str(err)) from err
     coordinator=DataUpdateCoordinator(hass,_LOGGER,name=entry.title,update_method=update,update_interval=timedelta(seconds=entry.data['interval']))
     await coordinator.async_config_entry_first_refresh()
-    hass.data.setdefault(DOMAIN,{})[entry.entry_id]=(coordinator,regs)
+    entry.runtime_data=(coordinator,regs)
     await hass.config_entries.async_forward_entry_setups(entry,[Platform.SENSOR])
     return True
 async def async_unload_entry(hass,entry):
     if await hass.config_entries.async_unload_platforms(entry,[Platform.SENSOR]):
-        hass.data[DOMAIN].pop(entry.entry_id)
         return True
     return False

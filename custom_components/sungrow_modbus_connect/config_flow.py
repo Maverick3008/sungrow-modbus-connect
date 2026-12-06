@@ -17,10 +17,17 @@ class Flow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self,user_input=None):
         errors={}
         if user_input is not None:
+            user_input = dict(user_input)
+            user_input["host"] = user_input["host"].strip()
+            if not user_input["host"] or not user_input["groups"]:
+                return self.async_show_form(
+                    step_id="user", data_schema=schema(user_input),
+                    errors={"base": "missing_selection"},
+                )
             await self.async_set_unique_id(f"{user_input['host']}:{user_input['port']}:{user_input['slave']}")
             self._abort_if_unique_id_configured()
             try:
-                await self.hass.async_add_executor_job(poll,user_input,[REGISTERS[1]])
+                await self.hass.async_add_executor_job(poll,user_input,[r for r in REGISTERS if r['group'] in user_input['groups']])
             except (OSError,ValueError):
                 errors['base']='cannot_connect'
             else:

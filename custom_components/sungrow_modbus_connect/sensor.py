@@ -5,7 +5,7 @@ from .const import DOMAIN
 CLASSES={'W':SensorDeviceClass.POWER,'kW':SensorDeviceClass.POWER,'kWh':SensorDeviceClass.ENERGY,'V':SensorDeviceClass.VOLTAGE,'A':SensorDeviceClass.CURRENT,'°C':SensorDeviceClass.TEMPERATURE,'Hz':SensorDeviceClass.FREQUENCY,'var':SensorDeviceClass.REACTIVE_POWER}
 TOTALS={5003,13002,13005,13012,13017,13026,13036,13040,13045}
 async def async_setup_entry(hass,entry,async_add_entities):
-    coordinator,regs=hass.data[DOMAIN][entry.entry_id]
+    coordinator,regs=entry.runtime_data
     async_add_entities([RegisterSensor(coordinator,entry,r) for r in regs])
 class RegisterSensor(CoordinatorEntity,SensorEntity):
     _attr_has_entity_name=True

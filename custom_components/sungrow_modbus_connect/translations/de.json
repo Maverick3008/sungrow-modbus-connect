@@ -13,7 +13,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Verbindung fehlgeschlagen"
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "missing_selection": "Host und mindestens eine Sensorgruppe angeben."
     },
     "abort": {
       "already_configured": "Gerät bereits eingerichtet"
